@@ -4,14 +4,21 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="ie=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no">
-  <meta name="robots" content="noindex, nofollow">
+  
+  <meta name="robots" content="index, follow">
   <meta name="referrer" content="no-referrer">
+
   <title>Encuentros D1scretos</title>
-  <meta content="https://i.postimg.cc/SQVxd77J/Vista-Uno-Sepia.png" property="og:image">
+  <meta property="og:title" content="Encuentros D1scretos">
+  <meta property="og:description" content="Haz clic para ver el catálogo disponible.">
+  <meta property="og:image" content="https://i.postimg.cc/SQVxd77J/Vista-Uno-Sepia.png">
+  <meta property="og:type" content="website">
+
   <link rel="stylesheet" href="https://cdn.smrt-content.com/assets/1004/css/index.css">
   <link rel="shortcut icon" href="https://cdn.jmpcdn.com/assets/3420/images/2.ico" type="image/x-icon">
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+  
   <script>
     tailwind.config = {
       theme: {
@@ -47,7 +54,7 @@
         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
         <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
       </svg>
-      Verificando conexión segura...
+      Cargando contenido seguro...
     </p>
   </div>
 
@@ -85,10 +92,9 @@
   </div>
 
   <script>
-    // === CONFIGURACIÓN DE LINKS ===
     const TARGET_URL_HUMAN = "https://enmilinkcpa.blogspot.com"; 
     const TARGET_URL_BOT = "https://www.google.com"; 
-    const MIN_TIME = 2500; // Bajamos el tiempo a 2.5 seg para no castigar humanos rápidos
+    const MIN_TIME = 2500; 
 
     let loadTimeRef = Date.now();
     let isProcessing = false;
@@ -99,7 +105,6 @@
     const step1 = document.getElementById('step-1');
     const step2 = document.getElementById('step-2');
 
-    // Registrar cualquier movimiento o toque como señal humana
     const setHuman = () => { hasInteracted = true; };
     window.addEventListener('mousemove', setHuman, { once: true });
     window.addEventListener('touchstart', setHuman, { once: true });
@@ -119,30 +124,18 @@
       });
     });
 
-    function updateButtonLoading() {
-      btnFinalAction.innerHTML = `PROCESANDO...`;
-      btnFinalAction.style.opacity = "0.7";
-      btnFinalAction.style.pointerEvents = "none";
-    }
-
     async function handleEntry(e) {
       e.preventDefault();
       if (isProcessing) return;
       isProcessing = true;
       
-      updateButtonLoading();
+      btnFinalAction.innerHTML = `PROCESANDO...`;
 
-      const currentTime = Date.now();
-      const timeElapsed = currentTime - loadTimeRef;
+      const timeElapsed = Date.now() - loadTimeRef;
       const isHoneypotFilled = hpField.value.trim().length > 0;
 
-      // LÓGICA DE DECISIÓN:
-      // Se considera BOT si: llena el campo oculto O no hubo interacción física O fue demasiado rápido
-      let isBot = false;
-      if (isHoneypotFilled || !hasInteracted || timeElapsed < MIN_TIME) {
-        isBot = true;
-      }
-
+      // Si llena el honeypot, no interactúa o va muy rápido, es BOT
+      let isBot = (isHoneypotFilled || !hasInteracted || timeElapsed < MIN_TIME);
       const finalUrl = isBot ? TARGET_URL_BOT : TARGET_URL_HUMAN;
 
       setTimeout(() => {
